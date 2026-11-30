@@ -27,3 +27,7 @@ function apply(i) {
 
 for (const b of buttons) b.addEventListener("click", () => apply(+b.dataset.scheme));
 apply(scheme);
+
+/* video covers: hold still for people who prefer less motion */
+if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+  for (const v of document.querySelectorAll(".vis.cover video")) { v.removeAttribute("autoplay"); v.pause(); }
