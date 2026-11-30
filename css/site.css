@@ -61,6 +61,12 @@ a:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset
 .card.p .vis .c{fill:var(--mute)}
 .vis.cover{overflow:hidden}
 .vis.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vis.cover.fit video{object-fit:contain}   /* Galley: always the whole frame */
+/* first row: both panels share the height at which the Galley video fits its column exactly */
+@media (min-width:1021px){
+  .row.a{container-type:inline-size}
+  .row.a .vis{height:calc((100cqw - 24px) * 480 / 1256 * 624 / 952)}
+}
 .card h3{margin:20px 0 0;font-weight:600;font-stretch:75%;font-size:clamp(28px,2.65vw,38px);line-height:1.1;letter-spacing:-.01em}
 .card .desc{margin:10px 0 0;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:var(--mute);max-width:56ch}
 a.card:hover .vis{transform:translateY(-4px)}
@@ -81,6 +87,7 @@ footer .wrap{display:flex;gap:40px 92px;align-items:baseline;padding-top:120px;p
 footer small{font-size:12px;color:var(--mute)}
 
 @media (max-width:1020px){
+  .vis.cover{height:auto;aspect-ratio:952/624}   /* the cover videos' own shape, so nothing is cropped */
   /* the flower slides behind the headline instead of wrapping below it */
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero>*{grid-area:1/1}
@@ -98,7 +105,6 @@ footer small{font-size:12px;color:var(--mute)}
   .hero-copy{padding-top:96px}
   .flower{width:100%;height:150vw}
   .vis,.row.b .vis{--pad:20px;height:auto;aspect-ratio:4/3}
-  .vis.cover{aspect-ratio:952/624}   /* the cover videos' own shape, so nothing is cropped */
   .work,.row{gap:56px}
   .how p{font-size:20px}
   .how{margin-top:72px;padding-top:40px}
