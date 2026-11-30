@@ -46,36 +46,26 @@ a:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset
 .flower{position:relative;height:clamp(420px,58vw,834px);margin-right:calc(-1*min(var(--margin),48px))}
 .flower canvas{outline-offset:-2px}
 
-/* work: four cards in two rows, wide and narrow alternating */
-.work{display:grid;gap:30px;padding-top:190px}
-.row{display:grid;gap:24px}
+/* work: picture on top, then label, title and description (no card box); wide and narrow alternate */
+.work{display:grid;gap:72px;padding-top:190px}
+.row{display:grid;gap:24px;align-items:start}
 .row.a{grid-template-columns:minmax(0,776fr) minmax(0,480fr)}
 .row.b{grid-template-columns:minmax(0,480fr) minmax(0,776fr)}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ink);overflow:hidden}
-.card .hd{display:flex;justify-content:space-between;height:30px;padding:0 15px;align-items:center;background:var(--ink);color:var(--bg);font-size:11px}
-.card .hd b{font-weight:400;font-stretch:75%;letter-spacing:.66px;text-transform:lowercase}
-.card .hd span{opacity:.7}
-.card.p .hd{background:var(--mute)}
-.card .in{flex:1;display:grid;gap:20px;padding:10px 20px 10px 10px}
-.card.wide .in{grid-template-columns:minmax(0,456fr) minmax(0,268fr)}
-.card.narrow .in{grid-template-columns:minmax(0,159fr) minmax(0,269fr)}
-.vis{background:var(--panel);display:grid;place-items:center;height:406px}
-.row.b .vis{height:276px}
-.vis svg{display:block;width:100%;height:100%}
+.card{display:flex;flex-direction:column;gap:0;text-decoration:none;color:inherit}
+.vis{--pad:28px;position:relative;background:var(--panel);height:406px;transition:background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.row.b .vis{height:330px}
+.vis svg{position:absolute;inset:var(--pad);display:block;width:calc(100% - 2*var(--pad));height:calc(100% - 2*var(--pad))}   /* the drawing never sizes its panel */
 .vis .l{fill:none;stroke:var(--mute);stroke-width:1.2}
-.vis .b{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.vis .b{fill:var(--panel);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
 .vis .c{fill:var(--ink)}
 .card.p .vis .c{fill:var(--mute)}
-.meta{display:flex;flex-direction:column;padding-top:10px}
-.meta h3{margin:0 0 20px;font-weight:400;font-stretch:75%;font-size:30px;line-height:1.05;letter-spacing:-.01em}
-.meta dl{margin:0;font-size:12px}
-.meta dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:8px 0 9px}
-.meta dt{color:var(--mute)}
-.meta dd{margin:0;text-align:right}
-.meta .open{margin-top:auto;padding:24px 0 20px;font-size:13px;font-stretch:75%;text-decoration:none;white-space:pre}
-.card.p .meta .open{color:var(--mute)}
-.meta a.open:hover{text-decoration:underline}
-.meta .open.soon{color:var(--mute)}
+.kicker{margin:20px 0 6px;font-size:12px;color:var(--mute);letter-spacing:.04em;text-transform:lowercase}
+.card h3{margin:0;font-weight:600;font-stretch:75%;font-size:clamp(28px,2.65vw,38px);line-height:1.1;letter-spacing:-.01em}
+.card .desc{margin:10px 0 0;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:var(--mute);max-width:56ch}
+a.card:hover .vis{transform:translateY(-4px)}
+a.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+a.card:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.card .soon{margin-left:8px;font-size:12px;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--mute);vertical-align:middle}
 
 /* how I work */
 .how{margin-top:110px;padding:58px 0 0;display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);gap:24px}
@@ -96,7 +86,7 @@ footer small{font-size:12px;color:var(--mute)}
   .hero-copy{position:relative;z-index:1;align-self:start;padding-top:clamp(56px,12vw,140px);pointer-events:none;
     text-shadow:0 0 3px var(--bg),0 0 16px var(--bg)}   /* touches fall through to the flower; links stay live */
   .hero-copy a{pointer-events:auto}
-  .flower{z-index:0;justify-self:end;width:min(72vw,640px);height:min(96vw,820px);margin-right:calc(-1*var(--margin) - 6vw)}
+  .flower{z-index:0;justify-self:center;width:min(100%,640px);height:min(96vw,820px);margin-right:0}
   .work{padding-top:40px}
   .row.a,.row.b,.how{grid-template-columns:minmax(0,1fr)}
 }
@@ -105,10 +95,9 @@ footer small{font-size:12px;color:var(--mute)}
   .nav-r{column-gap:20px}.nav nav{column-gap:24px}
   .hero{padding-top:8px}
   .hero-copy{padding-top:96px}
-  .flower{width:92vw;height:150vw;margin-right:-30vw}
-  .card.wide .in,.card.narrow .in{grid-template-columns:minmax(0,1fr)}
-  .vis,.row.b .vis{height:auto;aspect-ratio:456/300;padding:16px}
-  .card.narrow .vis{aspect-ratio:1}
+  .flower{width:100%;height:150vw}
+  .vis,.row.b .vis{--pad:20px;height:auto;aspect-ratio:4/3}
+  .work,.row{gap:56px}
   .how p{font-size:20px}
   .how{margin-top:72px;padding-top:40px}
   footer .wrap{padding-top:72px}
