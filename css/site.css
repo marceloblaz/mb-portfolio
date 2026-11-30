@@ -6,6 +6,13 @@
   --margin:max(5.56vw,16px);
   color-scheme:dark;
 }
+/* paper schemes (2 and 4 in the picker): the same page in ink on paper */
+:root.paper{
+  --bg:#f3f1ea; --ink:#141414; --mute:#6f6d67; --card:#faf9f5; --panel:#e9e6de; --rule:#d9d6cd;
+  --body:rgba(20,20,20,.85); --hair:rgba(0,0,0,.18);
+  color-scheme:light;
+}
+body,.card,.vis{transition:background-color .3s,color .3s}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Open Sans",system-ui,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -20,6 +27,15 @@ a:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset
 .brand{font-size:18px;font-stretch:75%;text-decoration:none}
 .nav nav{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:13px;letter-spacing:.26px;text-transform:lowercase}
 .nav nav a{text-decoration:none;opacity:.85;transition:opacity .2s}.nav nav a:hover{opacity:1}
+.nav-r{display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px}
+/* colour scheme picker: four swatches, each the scheme's ground and ink */
+.schemes{display:flex;gap:2px;margin:-10px 0}
+.schemes button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:32px;height:44px;cursor:pointer}
+.schemes i{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--hair);font:700 11px/1 "Courier Prime",monospace;font-style:normal;transition:border-color .2s,transform .2s}
+.schemes button:hover i{transform:translateY(-1px)}
+.schemes button[aria-pressed=true] i{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.schemes button:focus-visible i{outline:2px solid var(--ink);outline-offset:2px}
+.schemes .r{color:#e0452c}.schemes .g{color:#5f9a3a}
 
 /* hero: headline left, the flower right */
 .hero{display:grid;grid-template-columns:minmax(0,630fr) minmax(0,650fr);column-gap:0;align-items:start;padding-top:70px}
@@ -62,7 +78,7 @@ a:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset
 .meta .open.soon{color:var(--mute)}
 
 /* how I work */
-.how{margin-top:110px;padding:58px 0 0;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);gap:24px}
+.how{margin-top:110px;padding:58px 0 0;display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);gap:24px}
 .how h2{margin:0;font-weight:300;font-size:40px;line-height:1.1;letter-spacing:-.04em}
 .how ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .how li{border-top:1px solid var(--hair);padding:4px 0;display:flex;flex-direction:column;gap:8px}
@@ -86,6 +102,7 @@ footer small{font-size:12px;color:var(--mute)}
 }
 @media (max-width:600px){
   .nav{padding:24px 0 20px}
+  .nav-r{column-gap:20px}.nav nav{column-gap:24px}
   .hero{padding-top:8px}
   .hero-copy{padding-top:96px}
   .flower{width:92vw;height:150vw;margin-right:-30vw}
