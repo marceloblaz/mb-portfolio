@@ -7,7 +7,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:24px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Open Sans",system-ui,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -74,15 +74,21 @@ footer .wrap{display:flex;gap:40px 92px;align-items:baseline;padding-top:120px;p
 footer small{font-size:12px;color:var(--mute)}
 
 @media (max-width:1020px){
+  /* the flower slides behind the headline instead of wrapping below it */
   .hero{grid-template-columns:minmax(0,1fr)}
-  .hero-copy{padding-top:24px}
-  .flower{height:min(110vw,760px);margin-right:0}
-  .work{padding-top:80px}
+  .hero>*{grid-area:1/1}
+  .hero-copy{position:relative;z-index:1;align-self:start;padding-top:clamp(56px,12vw,140px);pointer-events:none;
+    text-shadow:0 0 3px var(--bg),0 0 16px var(--bg)}   /* touches fall through to the flower; links stay live */
+  .hero-copy a{pointer-events:auto}
+  .flower{z-index:0;justify-self:end;width:min(72vw,640px);height:min(96vw,820px);margin-right:calc(-1*var(--margin) - 6vw)}
+  .work{padding-top:40px}
   .row.a,.row.b,.how{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
   .nav{padding:24px 0 20px}
-  .hero{padding-top:24px}
+  .hero{padding-top:8px}
+  .hero-copy{padding-top:96px}
+  .flower{width:92vw;height:150vw;margin-right:-30vw}
   .card.wide .in,.card.narrow .in{grid-template-columns:minmax(0,1fr)}
   .vis,.row.b .vis{height:auto;aspect-ratio:456/300;padding:16px}
   .card.narrow .vis{aspect-ratio:1}
