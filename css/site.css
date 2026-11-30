@@ -81,7 +81,7 @@ a.card:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .how{margin-top:110px;padding:58px 0 0;display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);gap:24px}
 .how h2{margin:0;font-weight:300;font-size:40px;line-height:1.1;letter-spacing:-.04em}
 .how ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.how li{border-top:1px solid var(--hair);padding:4px 0;display:flex;flex-direction:column;gap:8px}
+.how li{padding:4px 0;display:flex;flex-direction:column;gap:8px}
 .how h3{margin:0;font-size:17px;font-weight:700}
 .how p{margin:0;font-size:24px;line-height:1.5;color:var(--body)}
 
@@ -119,10 +119,10 @@ footer small{font-size:12px;color:var(--mute)}
 .back:hover{color:var(--ink)}
 .case-hero h1{margin:24px 0 0;font-weight:300;font-stretch:75%;font-size:clamp(44px,6.2vw,88px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
 .case-hero .sub{margin:0;font-size:clamp(18px,1.67vw,24px);line-height:1.5;color:var(--body);max-width:44ch}
-/* the article: text in the right-hand column (as How I work), pictures across the full width */
-.prose{display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);column-gap:24px;padding-top:120px}
-.prose>*{grid-column:2;margin:0}
-.prose>.project-image,.prose>.project-video{grid-column:1/-1}
+/* the article: text in a left-aligned reading column, pictures across the full content width */
+.prose{display:grid;grid-template-columns:minmax(0,776px);padding-top:120px}
+.prose>*{margin:0}
+.prose>.project-image,.prose>.project-video{width:min(1280px,calc(100vw - 2*var(--margin)))}
 .prose h2{margin:88px 0 24px;font-weight:300;font-size:40px;line-height:1.1;letter-spacing:-.04em}
 .prose>h2:first-child{margin-top:0}
 .prose p,.prose li{font-size:18px;line-height:1.65;color:var(--body)}
@@ -144,8 +144,8 @@ footer small{font-size:12px;color:var(--mute)}
 .info-callout{margin:32px 0!important;padding:20px 24px;background:var(--card);border:1px solid var(--hair)}
 .info-callout p{font-size:16px}
 /* next project */
-.next{display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);column-gap:24px;margin-top:120px;padding-top:40px;border-top:1.5px solid var(--ink)}
-.next a{grid-column:2;display:grid;gap:6px;text-decoration:none}
+.next{margin-top:120px;padding-top:40px;border-top:1.5px solid var(--ink)}
+.next a{display:grid;gap:6px;width:max-content;max-width:100%;text-decoration:none}
 .next span{font-size:13px;color:var(--mute);letter-spacing:.26px;text-transform:lowercase}
 .next b{font-weight:300;font-stretch:75%;font-size:clamp(36px,4vw,56px);line-height:1.05;letter-spacing:-.02em}
 .next a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.1em}
@@ -163,8 +163,8 @@ footer small{font-size:12px;color:var(--mute)}
 .lightbox .lb-prev{grid-column:1;grid-row:1}.lightbox .lb-next{grid-column:3;grid-row:1;justify-self:end}
 .lb-media{grid-row:1}
 @media (max-width:1020px){
-  .prose,.next{grid-template-columns:minmax(0,1fr)}
-  .prose>*,.next a{grid-column:1}
+  .prose{grid-template-columns:minmax(0,1fr)}
+  .prose>.project-image,.prose>.project-video{width:auto}
   .prose{padding-top:72px}
   .next{margin-top:88px}
 }
