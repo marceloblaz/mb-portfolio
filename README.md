@@ -13,4 +13,12 @@ Built from the Figma frame "V3b — Mono Dark".
 
 ## Case studies
 
-The case study pages (`*.html` besides `index.html`) still use the previous styles: `styles.scss` → `styles.css` (run `./watch.sh` to compile), `gambarino.css`, `switzer.css`, `fonts/` and `images/project-details/`.
+The three case studies linked from the homepage share its header, footer, colour schemes and `css/site.css`:
+
+- `designing-for-complexity-galleys-enterprise-menu-planner.html` (Galley)
+- `creating-and-coding-a-figma-plugin-used-by-5k-designers.html` (Line Length)
+- `redefining-the-RV-experience-with-at-ablet-first-interface.html` (Lightship)
+
+Their article sits in `<article class="prose">`: text runs in the right-hand column, and `.project-image` / `.project-video` blocks span the full width. `js/case.js` adds the picker and a lightbox for the article's pictures and videos. `js/schemes.js` holds the colour scheme picker shared by every page.
+
+Two older case pages (`bringing-structure-to-flavor-…` and `building-a-service-alone-…`) aren't linked from the homepage and still use the previous styles: `styles.scss` → `styles.css` (run `./watch.sh` to compile), `gambarino.css`, `switzer.css` and `fonts/`. Their media lives in `images/project-details/`.
