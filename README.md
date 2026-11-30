@@ -1,14 +1,15 @@
 # mb-portfolio
 
-Source for marcelobrasileiro.com. Static site, no build step: open `index.html` or serve the folder (`python3 -m http.server`).
+Source for marcelobrasileiro.com. Static site, no build step: serve the folder (`python3 -m http.server`) and open http://localhost:8000. Opening `index.html` straight from disk won't run the flower, because browsers block JavaScript modules on `file://`.
 
-## Homepage (study G)
+## Homepage
 
-- `index.html` — markup
+Built from the Figma frame "V3b — Mono Dark".
+
+- `index.html` — markup (header, hero, work cards, How I work, footer)
 - `css/site.css` — styles
-- `js/main.js` — the hero light (WebGL), the headline focus on scroll, the "From problem to product" map and the work cards
-
-The light's tuned values live in the `TW` table at the top of the light section in `js/main.js` (the last number on each row is the value used).
+- `js/main.js` — mounts the hero flower
+- `js/alstroemeria.js` + `images/alstroemeria-texture.png` — the 3D alstroemeria drawn in letters (WebGL2). Options such as `text`, `size`, `spinSpeed` and `palette` can be passed to `mountAlstroemeria` in `js/main.js`.
 
 ## Case studies
 
