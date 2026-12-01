@@ -9,6 +9,7 @@ Built from the Figma frame "V3b — Mono Dark".
 - `index.html` — markup (header, hero, work cards, How I work, footer)
 - `css/site.css` — styles
 - `js/main.js` — mounts the hero flower
+- `js/covers.js` — redraws the project cover videos in typewriter letters; hovering a card reveals the video in colour
 - `js/alstroemeria.js` + `images/alstroemeria-texture.png` — the 3D alstroemeria drawn in letters (WebGL2). Options such as `text`, `size`, `spinSpeed` and `palette` can be passed to `mountAlstroemeria` in `js/main.js`.
 
 ## Case studies
