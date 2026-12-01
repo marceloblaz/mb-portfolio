@@ -7,6 +7,8 @@ const CELL_W = 6.6, CELL_H = 11, FPS = 18;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function initCovers() {
+  /* phones and tablets can't hover to reveal the colour, so they keep the plain videos */
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const root = document.documentElement;
   const covers = [...document.querySelectorAll(".vis.cover")].map(setup).filter(Boolean);
   if (!covers.length) return;
@@ -91,10 +93,17 @@ function draw(c, theme) {
   let far = 0; for (let i = 0; i < L.length; i++) far = Math.max(far, Math.abs(L[i] - bg));
   const span = Math.max(0.12, far);
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-    let v = Math.abs(L[y * cols + x] - bg) / span;   // 0 = background … 1 = most different
+    const i = y * cols + x, l = L[i];
+    let v = Math.abs(l - bg) / span;                 // 0 = background … 1 = most different
     if (!(v > 0.07)) continue;
+    /* thin out large flat areas (a white screen, a sheet of paper): keep their edges and detail
+       dense, and let their insides fall back to light characters */
+    const g = Math.max(x > 0 ? Math.abs(l - L[i - 1]) : 0, x < cols - 1 ? Math.abs(l - L[i + 1]) : 0,
+                       y > 0 ? Math.abs(l - L[i - cols]) : 0, y < rows - 1 ? Math.abs(l - L[i + cols]) : 0);
+    v *= 0.18 + 0.82 * Math.min(1, g / 0.12);
+    if (v < 0.07) continue;
     v = Math.min(1, Math.pow(v, 0.8));
-    ctx.globalAlpha = 0.3 + 0.7 * v;
+    ctx.globalAlpha = 0.25 + 0.65 * v;
     ctx.fillText(RAMP[Math.min(n, Math.round(v * n))], offX + x * CELL_W, offY + y * CELL_H);
   }
   ctx.globalAlpha = 1;
