@@ -1,8 +1,8 @@
 /* Colour scheme picker, shared by every page.
-   Four schemes, matching the hero flower's palettes: 0 flower colours on black, 1 flower colours on paper,
-   2 white on black, 3 ink on paper. The paper ones (1, 3) switch the page to ink on paper.
+   Three schemes, each one of the hero flower's palettes (the values are the palette numbers):
+   0 flower colours on black (default), 2 white on black, 3 ink on paper, which switches the page to paper.
    The saved choice is applied before first paint by the inline script in each page's <head>. */
-export const PAPER = new Set([1, 3]);
+export const PAPER = new Set([3]);
 
 export function initSchemes(onChange = () => {}) {
   const root = document.documentElement;
@@ -19,7 +19,9 @@ export function initSchemes(onChange = () => {}) {
   }
 
   for (const b of buttons) b.addEventListener("click", () => apply(+b.dataset.scheme));
-  const start = +root.dataset.scheme || 0;
+  const offered = new Set(buttons.map((b) => +b.dataset.scheme));
+  const saved = +root.dataset.scheme || 0;
+  const start = offered.has(saved) ? saved : 0;
   apply(start);
   return start;
 }
