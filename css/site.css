@@ -47,38 +47,21 @@ a:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset
 .flower canvas{outline-offset:-2px}
 
 /* work: picture on top, then label, title and description (no card box); wide and narrow alternate */
-.work{display:grid;gap:72px;padding-top:190px}
-.row{display:grid;gap:24px;align-items:start}
-.row.a{grid-template-columns:minmax(0,776fr) minmax(0,480fr)}
-.row.b{grid-template-columns:minmax(0,480fr) minmax(0,776fr)}
+.work{padding-top:190px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 24px;align-items:start}
 .card{display:flex;flex-direction:column;gap:0;text-decoration:none;color:inherit}
-.vis{--pad:28px;position:relative;background:var(--panel);height:406px;transition:background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
-.row.b .vis{height:330px}
-.vis svg{position:absolute;inset:var(--pad);display:block;width:calc(100% - 2*var(--pad));height:calc(100% - 2*var(--pad))}   /* the drawing never sizes its panel */
-.vis .l{fill:none;stroke:var(--mute);stroke-width:1.2}
-.vis .b{fill:var(--panel);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
-.vis .c{fill:var(--ink)}
-.card.p .vis .c{fill:var(--mute)}
-.vis.cover{overflow:hidden}
+.vis{position:relative;background:var(--panel);transition:background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.vis.cover{overflow:hidden;height:auto;aspect-ratio:var(--ar)}   /* each cover video's own shape, so nothing is cropped */
 .vis.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vis.cover video{object-fit:contain}   /* covers always show the whole frame */
 /* covers are redrawn in typewriter letters, like the hero flower (js/covers.js); hover or focus reveals the video in colour */
 .vis.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:var(--panel);transition:opacity .5s ease}
 a.card:hover .vis.cover canvas,a.card:focus-visible .vis.cover canvas{opacity:0}
-/* first row: both panels share the height at which the Galley video fits its column exactly */
-@media (min-width:1021px){
-  .row.a{container-type:inline-size}
-  .row.a .vis{height:calc((100cqw - 24px) * 480 / 1256 * 624 / 952)}
-  /* second row: columns sized in proportion to the two videos, so both fit whole at one shared height */
-  .row.b{container-type:inline-size;grid-template-columns:minmax(0,1.5305fr) minmax(0,1.7761fr)}
-  .row.b .vis{height:calc((100cqw - 24px) / (952 / 622 + 952 / 536))}
-}
 .card h3{margin:20px 0 0;font-weight:600;font-stretch:75%;font-size:clamp(28px,2.65vw,38px);line-height:1.1;letter-spacing:-.01em}
 .card .desc{margin:10px 0 0;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:var(--mute);max-width:56ch}
 a.card:hover .vis{transform:translateY(-4px)}
 a.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
 a.card:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
-.card .soon{margin-left:8px;font-size:12px;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--mute);vertical-align:middle}
 
 /* how I work */
 .how{margin-top:110px;padding:58px 0 0;display:grid;grid-template-columns:minmax(0,480fr) minmax(0,776fr);gap:24px}
@@ -96,7 +79,6 @@ footer small{font-size:12px;color:var(--mute)}
 .links a{text-decoration:none;opacity:.85;transition:opacity .2s}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:.2em}
 
 @media (max-width:1020px){
-  .work .row .vis.cover{height:auto;aspect-ratio:var(--ar)}   /* each cover video's own shape, so nothing is cropped */
   /* the flower slides behind the headline instead of wrapping below it */
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero>*{grid-area:1/1}
@@ -105,7 +87,7 @@ footer small{font-size:12px;color:var(--mute)}
   .hero-copy a{pointer-events:auto}
   .flower{z-index:0;justify-self:center;width:min(100%,640px);height:min(96vw,820px);margin-right:0}
   .work{padding-top:40px}
-  .row.a,.row.b,.how{grid-template-columns:minmax(0,1fr)}
+  .grid,.how{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
   .nav{padding:24px 0 20px}
@@ -113,8 +95,7 @@ footer small{font-size:12px;color:var(--mute)}
   .hero{padding-top:8px}
   .hero-copy{padding-top:96px}
   .flower{width:100%;height:150vw}
-  .vis,.row.b .vis{--pad:20px;height:auto;aspect-ratio:4/3}
-  .work,.row{gap:56px}
+  .grid{row-gap:56px}
   .how h3{font-size:21px}
   .how{margin-top:72px;padding-top:40px}
   footer .wrap{padding-top:72px}
