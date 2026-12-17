@@ -112,41 +112,13 @@
       behind it. I designed that data for AI agents first:
     </p>
 
-    <figure class="diagram twin" aria-label="The object map as people see it, next to the JSON that agents read">
-      <div class="twin-side">
-        <small>what people open</small>
-        <div class="obj">
-          <b>Project</b>
-          <dl>
-            <div><dt>Definition</dt><dd>…</dd></div>
-            <div><dt>Purpose</dt><dd>…</dd></div>
-            <div><dt>Examples</dt><dd>…</dd></div>
-            <div><dt>CTAs</dt><dd>…</dd></div>
-            <div><dt>Core content</dt><dd>…</dd></div>
-          </dl>
-          <p class="rel">has <b>0..*</b> Pipelines →</p>
-        </div>
-      </div>
-      <div class="twin-side">
-        <small>what agents read</small>
-<pre><code>{
-  "object": "Project",
-  "definition": "…",
-  "purpose": "…",
-  "examples": ["…"],
-  "ctas": ["…"],
-  "core_content": ["…"],
-  "metadata": {…},
-  "relationships": [
-    {
-      "to": "Pipeline",
-      "quantity": "0..*"
-    }
-  ]
-}</code></pre>
-      </div>
-      <figcaption>The page people open and the file agents read hold the same data.</figcaption>
-    </figure>
+    <div class="project-image">
+      <img
+        src="images/project-details/a-design-system-that-agents-can-read/object-map-for-people-and-agents.png"
+        alt="For people: the interactive object map, with the Pipeline object open showing its definition, examples, purpose and relationships. For agents: the same data in map.json, an object record with id, purpose, CTAs, core content and metadata, and a relationship from Project to Pipeline labelled has, zero or more."
+        width="1920" height="1080" loading="lazy"
+      />
+    </div>
 
     <ul>
       <li><b>Every object has the same fields:</b> definition, purpose, real examples, CTAs, core content and metadata. An agent reads any object in the same way.</li>
