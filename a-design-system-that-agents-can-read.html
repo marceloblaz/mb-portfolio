@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A design system that agents can read - Marcelo Brasileiro</title>
+<meta name="description" content="A shared model of the product, and the design rules on top of it, built for Digibee's design system so every person and every AI agent on the team works from the same objects and rules.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>/* apply the saved colour scheme before first paint */try{var s=+localStorage.getItem("scheme");if(s!==2&&s!==3)s=0;if(s===3)document.documentElement.classList.add("paper");document.documentElement.dataset.scheme=s}catch(e){document.documentElement.dataset.scheme=0}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-913PHPQ519"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-913PHPQ519");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="nav">
+    <a class="brand" href="index.html">marcelo brasileiro</a>
+    <div class="nav-r">
+      <nav aria-label="Main"><a href="index.html#work">work</a><a href="index.html#about">about</a><a href="mailto:marcelo.brasileiro@gmail.com">contact</a></nav>
+      <div class="schemes" id="schemes" role="group" aria-label="Colour scheme">
+        <button type="button" data-scheme="0" aria-pressed="true" title="Flower colours on black" aria-label="Flower colours on black"><i style="background:#0b0b0b"><span><b class="r">A</b><b class="g">a</b></span></i></button>
+        <button type="button" data-scheme="2" aria-pressed="false" title="White on black" aria-label="White on black"><i style="background:#0b0b0b;color:#f3f1ea">Aa</i></button>
+        <button type="button" data-scheme="3" aria-pressed="false" title="Ink on paper" aria-label="Ink on paper"><i style="background:#f3f1ea;color:#141414">Aa</i></button>
+      </div>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<main class="wrap">
+  <section class="case-hero">
+    <a class="back" href="index.html#work">← Back to projects</a>
+    <h1>A design system that agents can read</h1>
+    <p class="sub">A shared model of the product, and the design rules on top of it, so every person and every AI agent on the team works from the same objects and rules.</p>
+  </section>
+
+  <article class="prose">
+    <h2>Summary</h2>
+    <p>
+      I built a shared model of the product, and the design rules that
+      sit on top of it, for the Digibee Design System (dgbds). The model
+      is an object map made with the OOUX method. I designed its data for
+      AI agents first, so each person on the team could load it into
+      their own agent and get answers that use the same objects and rules.
+    </p>
+    <p>
+      The core idea is simple. The object map says <b>what exists</b> in
+      the product. The layout rules say <b>how a screen shows it</b>.
+      Designers, product managers, engineers and their AI agents all
+      start from the same two sources.
+    </p>
+
+    <div class="stats" role="group" aria-label="The object map in figures">
+      <div><b>60</b><span>objects</span></div>
+      <div><b>158</b><span>relationships</span></div>
+      <div><b>139</b><span>business rules</span></div>
+    </div>
+
+    <h2>Context and problem</h2>
+    <p>
+      Digibee was moving from a classic integration product to an
+      AI-native platform. Users now work with an AI agent in a chat. The
+      agent writes the plan for an integration, builds it and
+      investigates failures. Many new concepts arrived in a short time,
+      and each team named and shaped them in its own way.
+    </p>
+    <p>Three problems followed:</p>
+    <ul>
+      <li><b>Each new screen started from zero.</b> Where do filters go? What does the header show? How does a user go back? The team answered these questions again for each screen.</li>
+      <li><b>The design system had components but no rules.</b> It said what a button looks like, not which page layout to use or how users move between parts of the product.</li>
+      <li><b>Words drifted.</b> One concept had different names in design, code and meetings. Product rules lived in notes on Figma components, sometimes in two places at once.</li>
+    </ul>
+
+    <figure class="diagram drift" aria-label="Diagram: three names for one object became one definition">
+      <div class="drift-names">
+        <span class="node ghost">name used in design</span>
+        <span class="node ghost">name used in code</span>
+        <span class="node ghost">name used in meetings</span>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node solid">
+        <small>object map</small>
+        <b>One object, one definition</b>
+        <span>the old names kept as aliases</span>
+      </div>
+      <figcaption>Word drift: 3 names, 1 object. The map still lists the old names as aliases, so people and agents can find the object by any of them.</figcaption>
+    </figure>
+
+    <p>
+      AI made the cost higher. Designers, PMs and engineers all used AI
+      agents every day. An agent can only reuse what has a name and a
+      written rule. Without them, each agent guessed, and each guessed
+      differently.
+    </p>
+
+    <h2>An object map for people and their agents</h2>
+    <p>
+      I modeled the product with
+      <a href="https://ooux.com" target="_blank" rel="noopener noreferrer">Object-Oriented UX (OOUX)</a>,
+      a method created by Sophia Prater. OOUX starts from the things
+      users think about, the objects, before screens or flows. For each
+      object, it defines the relationships, the calls to action (CTAs)
+      and the attributes.
+    </p>
+    <p>
+      I did not keep the map in slides or on a whiteboard. I built it as
+      an interactive page that the whole team can open, with a JSON file
+      behind it. I designed that data for AI agents first:
+    </p>
+
+    <div class="project-image">
+      <img
+        src="images/project-details/a-design-system-that-agents-can-read/object-map-for-people-and-agents.png"
+        alt="For people: the interactive object map, with the Pipeline object open showing its definition, examples, purpose and relationships. For agents: the same data in map.json, an object record with id, purpose, CTAs, core content and metadata, and a relationship from Project to Pipeline labelled has, zero or more."
+        width="1920" height="1080" loading="lazy"
+      />
+    </div>
+
+    <ul>
+      <li><b>Every object has the same fields:</b> definition, purpose, real examples, CTAs, core content and metadata. An agent reads any object in the same way.</li>
+      <li><b>Relationships have direction and quantity.</b> For example, a project has zero or more pipelines. An agent can follow them without guessing.</li>
+      <li><b>Business rules are separate records.</b> Each rule has an ID, a status (settled, provisional, open or deferred) and links to the objects and relationships it depends on. Today 122 rules are settled and 7 are open.</li>
+      <li><b>Removed parts stay in the file with their history.</b> An agent does not bring back an object the team already dropped.</li>
+    </ul>
+    <p>
+      The page people open and the file agents read hold the same data. A
+      change to one is a change to the other.
+    </p>
+    <p>
+      This made the map easy to feed to any agent. People on the team
+      loaded it into their own agents and asked product questions against
+      it. The answers came from the same settled rules, with the objects
+      they affect. For example, one access rule says that a user never
+      holds a role directly: roles reach users only through groups. With
+      the map loaded, every agent gives that answer, and the team spends
+      less time on the same discussion again.
+    </p>
+
+    <h2>Layout rules that sit on the map</h2>
+    <p>
+      On top of the map, I wrote UI Patterns, a guide to how any page in
+      the product is built. It names regions and decisions, not
+      components, so it stays valid when components change.
+    </p>
+
+    <dl class="facts rules">
+      <div><dt>Layouts</dt><dd>Five page layouts, chosen from the object's shape and the user's task: Collection (many items), Detail (one item and what belongs to it), Dashboard (totals across many items), Editor (long editing work) and Chat (work with an agent).</dd></div>
+      <div><dt>Three coordinates</dt><dd>A user's position has three parts: Object (what they look at), Granularity (which item, and how much of it) and Lens (which view). Every interaction changes one or more of them.</dd></div>
+      <div><dt>Carried scope</dt><dd>When a user goes to a related object, the item they came from filters the destination. From one pipeline, its run history opens already filtered to that pipeline.</dd></div>
+    </dl>
+
+    <figure class="diagram layouts" aria-label="Diagram: five layouts, picked from the object's shape and the user's task">
+      <div class="layout-row">
+        <div class="lay"><div class="wf wf-collection" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>Collection</b><span>many items</span></div>
+        <div class="lay"><div class="wf wf-detail" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>Detail</b><span>one item and what belongs to it</span></div>
+        <div class="lay"><div class="wf wf-dashboard" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>Dashboard</b><span>totals across many items</span></div>
+        <div class="lay"><div class="wf wf-editor" aria-hidden="true"><i></i><i></i><i></i></div><b>Editor</b><span>long editing work</span></div>
+        <div class="lay"><div class="wf wf-chat" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>Chat</b><span>work with an agent</span></div>
+      </div>
+      <figcaption>Layout inventory: 5 layouts, picked from the object's shape and the user's task.</figcaption>
+    </figure>
+
+    <p>
+      Each layout is a Figma component with slots. The guide keeps the
+      reasoning; the components enforce the structure.
+    </p>
+    <p>The map is what makes these rules work:</p>
+    <ul>
+      <li><b>Layouts start from objects.</b> Many items of one object get a Collection. One item with its related objects gets a Detail page.</li>
+      <li><b>The map decides what counts as navigation.</b> The product has stages such as build, run and monitor. Moving between stages is a change of view when the object stays the same, and navigation when it changes. The map says which.</li>
+      <li><b>Relationships become routes.</b> Each related section on a Detail page is a small Collection, already filtered to the item on the page.</li>
+    </ul>
+    <p>
+      I also set one rule for where facts live: <b>text lives in the map,
+      visuals live in Figma.</b> For example, the rule “the agent replies
+      in a shared conversation only when someone mentions it” was in the
+      notes of two components. Now it is one rule in the map. The Figma
+      files follow the same rule.
+    </p>
+
+    <p>
+      Object files only show how one object looks. They do not repeat what
+      the map says. The first object file had 19 pages, and most of them
+      described states and rules that were already in the map. It went to
+      2 pages: a cover and the components.
+    </p>
+
+    <h2>How the model shapes information architecture</h2>
+    <p>
+      With the map and the rules together, most information architecture
+      questions have an answer before anyone draws a screen. These
+      decisions came from the model, not from screen-by-screen preference.
+    </p>
+
+    <div class="ia">
+      <section>
+        <h3>Session <small>a conversation with the agent</small></h3>
+        <p><span>The map says</span>It refers to projects, but no project contains it.</p>
+        <p><span>So</span>Sessions are not stored inside projects. They show in the “recent” list of each project they refer to.</p>
+      </section>
+      <section>
+        <h3>Spec <small>the plan for one integration</small></h3>
+        <p><span>The map says</span>One integration has one spec. Its stages belong to the integration.</p>
+        <p><span>So</span>The stage shows on the spec, not on the conversation that produced it.</p>
+      </section>
+      <section>
+        <h3>Pipeline <small>a running integration</small></h3>
+        <p><span>The map says</span>It must belong to a project. A folder is optional.</p>
+        <p><span>So</span>One list of all pipelines, grouped by project, instead of a separate list in each project.</p>
+      </section>
+    </div>
+
+    <p>
+      The three coordinates also gave the team a way to review a flow.
+      Instead of “this feels wrong”, we ask: which coordinate changed? Can
+      the user see it? Can they predict it before they click?
+    </p>
+
+    <h2>A common language for the team</h2>
+    <p>
+      The map and the rules became the team's vocabulary. Object names in
+      design follow the map, even when the code uses another word. A
+      designer, a PM and an engineer can say “a Collection of pipelines,
+      filtered to one project” and mean the same screen.
+    </p>
+
+    <dl class="facts">
+      <div><dt>Product managers</dt><dd>Write requirements with the map's object names, and point to its business rules instead of describing them again.</dd></div>
+      <div><dt>Engineers</dt><dd>Check the object model before they build. Navigation goes in the URL path and filters in its parameters, so every filtered view can be shared.</dd></div>
+      <div><dt>AI agents</dt><dd>Read the same sources through Claude skills, so generated work follows the rules from the start.</dd></div>
+    </dl>
+
+    <p>I encoded the rules as Claude skills, so that agents apply them the way the team does:</p>
+    <ul>
+      <li>A <b>UI design skill</b> builds screens in Figma from the design system libraries. It starts from UI Patterns and the object map, and it can also check an existing screen against the patterns.</li>
+      <li>A <b>file organization skill</b> decides where new work goes. It also finds rules hidden in component notes, pages that repeat the map, and names that drift from it.</li>
+      <li>A set of <b>OOUX skills</b> keeps the map up to date: finding objects in research notes, defining them, mapping relationships, CTAs and attributes, and reviewing a design against the model.</li>
+    </ul>
+    <p>
+      The skills store references to the libraries, not copies of them.
+      When a rule changes in the guide or the map, every agent follows the
+      next time it runs.
+    </p>
+    <p>
+      The same idea reached the code. An audit of the frontend found 11
+      hand-made loading spinners while the library spinner sat unused, and
+      several cards and banners that each rebuilt the same border and
+      padding. We changed the coding agent's instructions: before it
+      writes a styled element, it must search the current feature, then
+      the shared UI folder, then the component library. It reuses what
+      exists, and extracts a new component on the second copy instead of
+      the third. The check now runs before the first line of markup, not
+      in code review.
+    </p>
+
+    <h2>Outcomes and reflection</h2>
+    <p>
+      Each fact now has one home: business rules and object definitions in
+      the map, visuals in Figma, layout reasoning in UI Patterns.
+    </p>
+    <ul>
+      <li><b>Decisions are written once.</b> 122 of the 139 business rules are settled. Each one has a status, so the team can see what is decided and what is still open.</li>
+      <li><b>Agents give the same answers.</b> People feed the map to their own agents, and those agents answer from the same rules and names.</li>
+      <li><b>Information architecture has a reason.</b> Screen structure traces back to the object model, not to taste.</li>
+      <li><b>Files got smaller.</b> Figma files stopped repeating the map. The first object file went from 19 pages to 2.</li>
+    </ul>
+    <p>
+      What I learned: a design system is not only a shelf of components.
+      It is the set of rules behind them, and those rules need a model of
+      the product to stand on. OOUX gave me that model. Designing its data
+      for agents first made it reach the whole team.
+    </p>
+  </article>
+
+  <nav class="next" aria-label="Next project">
+    <a href="designing-for-complexity-galleys-enterprise-menu-planner.html"><span>Next project</span><b>Galley's Menu Planner</b></a>
+  </nav>
+</main>
+
+<footer><div class="wrap">
+  <p class="sign"><span class="brand">marcelo brasileiro</span><small>© 2026</small></p>
+  <ul class="links" aria-label="Elsewhere">
+    <li><a href="mailto:marcelo.brasileiro@gmail.com">marcelo.brasileiro@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/marcelobrasileiro-pd" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+    <li><a href="https://medium.com/@marceloblaz" target="_blank" rel="noopener noreferrer">Medium ↗</a></li>
+  </ul>
+</div></footer>
+
+<script type="module" src="js/case.js"></script>
+<script src="telemetry.js"></script>
+</body>
+</html>
