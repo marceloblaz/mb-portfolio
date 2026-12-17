@@ -179,24 +179,8 @@
       visuals live in Figma.</b> For example, the rule “the agent replies
       in a shared conversation only when someone mentions it” was in the
       notes of two components. Now it is one rule in the map. The Figma
-      files follow the same model, in three layers:
+      files follow the same model, in three layers.
     </p>
-
-    <figure class="diagram arch" aria-label="Diagram: two sources feed every file, screen and skill">
-      <div class="arch-sources">
-        <div class="node solid"><small>source</small><b>Object map</b><span>what exists</span></div>
-        <div class="node solid"><small>source</small><b>UI Patterns</b><span>how a screen shows it</span></div>
-      </div>
-      <div class="arch-body">
-        <ol class="arch-tiers">
-          <li class="node"><small>tier 1</small><b>dgbds library</b><span>components, and layouts as components with slots</span></li>
-          <li class="node"><small>tier 2</small><b>Object files</b><span>how one object looks, nothing the map already says</span></li>
-          <li class="node"><small>tier 3</small><b>Product screens</b><span>built from the two tiers above</span></li>
-        </ol>
-        <div class="node ghost arch-skills"><small>reads the same sources</small><b>Claude skills</b><span>UI design · file organization · OOUX</span></div>
-      </div>
-      <figcaption>dgbds architecture: 2 sources, 3 file tiers, skills. Each layer depends only on the layer above it, and the skills read the same two sources as the team.</figcaption>
-    </figure>
 
     <p>
       Object files only show how one object looks. They do not repeat what
